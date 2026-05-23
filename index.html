@@ -1,702 +1,668 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-    <title>Rare Detector | Laboratório Investigativo - Terras Raras</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terra Rara Explorer — Brasil & China: Geopolítica e Tecnologia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & VARIÁVEIS ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  --petrol:    #0F2A44;
+  --mint:      #2DD4BF;
+  --teal:      #0F766E;
+  --ice:       #F8FAFC;
+  --text-muted:#475569;
+  --bg-light:  #F1F5F9;
+  --white:     #FFFFFF;
+  --score-bg:  #E0F7F5;
+  --shadow:    0 4px 24px rgba(15,42,68,.12);
+  --shadow-hover: 0 12px 40px rgba(15,42,68,.22);
+  --radius:    14px;
+  --radius-sm: 8px;
+  --transition: .28s cubic-bezier(.4,0,.2,1);
+  --china-red: #C62828;
+  --brazil-green: #2E7D32;
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--bg-light);
+  color: var(--petrol);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
 
-        body {
-            background: linear-gradient(145deg, #F1F5F9 0%, #E6EDF4 100%);
-            font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Poppins', sans-serif;
-            min-height: 100vh;
-            padding: 32px 24px;
-        }
+/* ===== SCOREBOARD ===== */
+#scoreboard {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: var(--petrol);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .6rem 2rem;
+  box-shadow: 0 2px 16px rgba(0,0,0,.25);
+}
+#scoreboard .logo { font-family: 'Poppins', sans-serif; font-size: 1.05rem; font-weight: 800; color: var(--mint); }
+#scoreboard .score-area {
+  display: flex; align-items: center; gap: .6rem;
+  background: rgba(45,212,191,.15);
+  border: 1px solid rgba(45,212,191,.35);
+  border-radius: 99px;
+  padding: .3rem .9rem;
+}
+#scoreboard .score-area span { color: var(--mint); font-size: .85rem; font-weight: 600; }
+#score-val { font-size: 1rem; color: var(--white); font-weight: 700; }
+#scoreboard .nav-links { display: flex; gap: 1.2rem; }
+#scoreboard .nav-links a { color: rgba(255,255,255,.65); font-size: .82rem; text-decoration: none; transition: color var(--transition); }
+#scoreboard .nav-links a:hover { color: var(--mint); }
 
-        /* Container principal */
-        .app-container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+/* ===== HERO ===== */
+#hero {
+  background: linear-gradient(135deg, var(--petrol) 0%, #0d3d5e 60%, #0f5654 100%);
+  padding: 9rem 2rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 70% 60% at 50% 120%, rgba(45,212,191,.18), transparent);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-block;
+  background: rgba(45,212,191,.15);
+  border: 1px solid rgba(45,212,191,.4);
+  color: var(--mint);
+  font-size: .78rem; font-weight: 600;
+  letter-spacing: 2px; text-transform: uppercase;
+  padding: .35rem 1rem; border-radius: 99px;
+  margin-bottom: 1.4rem;
+}
+#hero h1 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(2.4rem, 6vw, 4.2rem);
+  font-weight: 800; color: var(--white);
+  line-height: 1.1; margin-bottom: 1.1rem;
+}
+#hero h1 span { color: var(--mint); }
+#hero p {
+  color: rgba(255,255,255,.72); font-size: clamp(.95rem, 2vw, 1.15rem);
+  max-width: 720px; margin: 0 auto 2.2rem; line-height: 1.7;
+}
+.hero-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--mint); color: var(--petrol);
+  font-weight: 700;
+  padding: .75rem 2rem; border-radius: 99px;
+  border: none; cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition);
+  text-decoration: none; display: inline-block;
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(45,212,191,.45); }
+.btn-secondary {
+  background: transparent; color: var(--white);
+  font-weight: 600;
+  padding: .75rem 2rem; border-radius: 99px;
+  border: 1px solid rgba(255,255,255,.35);
+  cursor: pointer; transition: all var(--transition);
+  text-decoration: none;
+}
+.btn-secondary:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.7); }
 
-        /* ===== NOVA TELA HERO ELEGANTE ===== */
-        .hero-elegant {
-            background: linear-gradient(135deg, #FFFFFF 0%, #F8FAFE 100%);
-            border-radius: 48px;
-            padding: 48px 56px;
-            margin-bottom: 32px;
-            box-shadow: 0 25px 45px -12px rgba(15, 42, 68, 0.12), 0 2px 4px rgba(0,0,0,0.02);
-            position: relative;
-            overflow: hidden;
-            border: 1px solid rgba(45, 212, 191, 0.15);
-        }
+/* ===== SEÇÃO GENÉRICA ===== */
+.section {
+  padding: 4rem 2rem;
+  max-width: 1200px; margin: 0 auto;
+}
+.section-header { text-align: center; margin-bottom: 2.5rem; }
+.section-tag {
+  display: inline-block;
+  background: var(--score-bg); color: var(--teal);
+  font-size: .75rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
+  padding: .28rem .8rem; border-radius: 99px; margin-bottom: .7rem;
+}
+.section-header h2 {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 800; color: var(--petrol); margin-bottom: .5rem;
+}
+.section-header p { color: var(--text-muted); font-size: 1rem; max-width: 650px; margin: 0 auto; }
 
-        .hero-elegant::before {
-            content: "⚛️";
-            font-size: 180px;
-            position: absolute;
-            right: -30px;
-            top: -50px;
-            opacity: 0.03;
-            pointer-events: none;
-            font-weight: 800;
-        }
+/* ===== SEÇÕES EXPOSITIVAS ===== */
+.geo-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.8rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.geo-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  flex: 1;
+  min-width: 260px;
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  transition: transform var(--transition);
+}
+.geo-card:hover { transform: translateY(-5px); }
+.geo-header {
+  padding: 1.5rem 1.5rem 1rem;
+  text-align: center;
+}
+.geo-header.china { background: rgba(198,40,40,.05); border-bottom: 3px solid var(--china-red); }
+.geo-header.brazil { background: rgba(46,125,50,.05); border-bottom: 3px solid var(--brazil-green); }
+.geo-icon { font-size: 2.8rem; }
+.geo-header h3 { font-size: 1.6rem; font-family: 'Poppins', sans-serif; margin: .3rem 0 .1rem; }
+.geo-header p { font-weight: 700; font-size: .85rem; }
+.geo-body { padding: 1.3rem 1.5rem 1.8rem; }
+.geo-body ul { list-style: none; }
+.geo-body li { margin-bottom: 1rem; border-left: 3px solid var(--mint); padding-left: 1rem; font-size: .9rem; line-height: 1.4; color: var(--text-muted); }
+.geo-body strong { color: var(--petrol); }
 
-        .hero-elegant::after {
-            content: "🔬";
-            font-size: 140px;
-            position: absolute;
-            left: -40px;
-            bottom: -60px;
-            opacity: 0.03;
-            pointer-events: none;
-        }
+.process-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+.step {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.2rem;
+  flex: 1;
+  min-width: 180px;
+  text-align: center;
+  box-shadow: var(--shadow);
+}
+.step-icon { font-size: 2rem; display: block; margin-bottom: .5rem; }
+.step h4 { font-family: 'Poppins', sans-serif; color: var(--teal); margin-bottom: .3rem; }
+.step p { font-size: .85rem; color: var(--text-muted); }
 
-        .badge-modern {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            background: linear-gradient(135deg, #0F2A44 0%, #1A3A5C 100%);
-            padding: 6px 18px;
-            border-radius: 60px;
-            margin-bottom: 28px;
-            box-shadow: 0 2px 8px rgba(15,42,68,0.2);
-        }
+.impact-grid {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.impact-item {
+  background: var(--white);
+  flex: 1;
+  border-radius: var(--radius);
+  padding: 1.3rem;
+  border-left: 5px solid #dc2626;
+  box-shadow: var(--shadow);
+}
+.impact-item h4 { color: #b91c1c; margin-bottom: .6rem; display: flex; gap: .5rem; align-items: center; }
+.impact-item p { font-size: .9rem; color: var(--petrol); }
 
-        .badge-modern span {
-            color: #2DD4BF;
-            font-size: 0.75rem;
-            font-weight: 600;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-        }
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+.timeline-item {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .8rem;
+  box-shadow: var(--shadow);
+}
+.timeline-year { font-weight: 800; font-size: 1.2rem; color: var(--teal); min-width: 80px; }
+.timeline-desc { flex: 1; color: var(--text-muted); font-size: .95rem; }
+.timeline-tag { background: var(--score-bg); padding: .2rem .7rem; border-radius: 99px; font-size: .7rem; font-weight: 700; }
 
-        .badge-modern .icon {
-            color: #F59E0B;
-            font-size: 1rem;
-        }
+/* ===== CARDS DE ELEMENTOS ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 1.3rem;
+}
+.element-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+.element-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-hover); }
+.card-top { height: 7px; background: linear-gradient(90deg, var(--teal), var(--mint)); }
+.card-body { padding: 1.3rem; }
+.card-icon { font-size: 2.4rem; margin-bottom: .7rem; display: block; text-align: center; }
+.card-symbol { background: var(--score-bg); color: var(--teal); font-weight: 800; font-size: .85rem; padding: .2rem .7rem; border-radius: var(--radius-sm); display: inline-block; margin-bottom: .5rem; }
+.card-name { font-family: 'Poppins', sans-serif; font-size: 1.15rem; font-weight: 800; margin-bottom: .3rem; }
+.card-app { color: var(--text-muted); font-size: .85rem; line-height: 1.45; margin-bottom: .8rem; }
+.btn-explore {
+  background: var(--petrol); color: var(--white);
+  font-weight: 700; font-size: .88rem; padding: .6rem; border-radius: var(--radius-sm);
+  border: none; cursor: pointer; width: 100%;
+  transition: background var(--transition);
+}
+.btn-explore:hover { background: var(--teal); }
 
-        .hero-title {
-            font-size: 4.2rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            background: linear-gradient(125deg, #0F2A44 0%, #1E4A6F 40%, #2DD4BF 100%);
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-            letter-spacing: -1px;
-        }
+/* ===== MODAL ===== */
+#modal-overlay {
+  display: none; position: fixed; inset: 0; z-index: 2000;
+  background: rgba(10,25,40,.75); backdrop-filter: blur(4px);
+  align-items: center; justify-content: center;
+  padding: 1.5rem;
+}
+#modal-overlay.active { display: flex; }
+#modal { background: var(--white); border-radius: 20px; width: 100%; max-width: 580px; max-height: 90vh; overflow-y: auto; box-shadow: 0 24px 80px rgba(0,0,0,.35); animation: slideUp .35s ease; }
+@keyframes slideUp { from { opacity:0; transform: translateY(30px); } to { opacity:1; transform: none; } }
+.modal-header { background: linear-gradient(135deg, var(--petrol), #0d4a47); padding: 1.8rem; position: relative; color: white; border-radius: 20px 20px 0 0; }
+.modal-close { position: absolute; top: 1rem; right: 1rem; background: rgba(255,255,255,.15); border: none; color: white; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.2rem; }
+.modal-body { padding: 1.5rem 1.8rem; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .9rem; }
+.modal-info-card, .modal-risk, .modal-curiosity { background: var(--bg-light); border-radius: var(--radius-sm); padding: .9rem; margin-bottom: .8rem; }
+.btn-quiz { background: linear-gradient(135deg, var(--teal), var(--mint)); color: white; width: 100%; padding: .8rem; border: none; border-radius: var(--radius-sm); font-weight: bold; cursor: pointer; }
+#quiz-area { display: none; padding: 0 1.8rem 1.5rem; }
+.quiz-option { background: var(--bg-light); border: 1.5px solid transparent; border-radius: var(--radius-sm); padding: .75rem 1rem; width: 100%; text-align: left; margin-bottom: .5rem; cursor: pointer; transition: all var(--transition); }
+.quiz-option:hover:not(:disabled) { border-color: var(--mint); background: var(--score-bg); }
+.quiz-option.correct { background: #d1fae5; border-color: #10b981; }
+.quiz-option.wrong { background: #fee2e2; border-color: #ef4444; }
+.quiz-feedback { display: none; margin-top: 1rem; padding: .8rem; border-radius: var(--radius-sm); }
+.quiz-feedback.show { display: block; }
+.quiz-feedback.correct { background: #d1fae5; color: #065f46; border-left: 3px solid #10b981; }
+.quiz-feedback.wrong { background: #fee2e2; color: #7f1d1d; border-left: 3px solid #ef4444; }
 
-        .hero-sub {
-            font-size: 1.2rem;
-            color: #475569;
-            max-width: 580px;
-            line-height: 1.5;
-            margin-bottom: 32px;
-        }
+/* ===== OBJETOS COTIDIANO ===== */
+#cotidiano { background: var(--petrol); }
+#cotidiano .section-header h2 { color: white; }
+#cotidiano .section-header p { color: rgba(255,255,255,.6); }
+#cotidiano .section-tag { background: rgba(45,212,191,.2); color: var(--mint); }
+.objects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1rem; }
+.object-card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: var(--radius); padding: 1rem; text-align: center; cursor: pointer; transition: all var(--transition); color: white; }
+.object-card:hover { background: rgba(45,212,191,.15); border-color: var(--mint); transform: translateY(-3px); }
+.object-card.active { background: rgba(45,212,191,.2); border-color: var(--mint); }
+.object-icon { font-size: 2rem; display: block; margin-bottom: .5rem; }
+.object-name { font-size: .9rem; font-weight: 600; }
+#object-detail { margin-top: 1.5rem; background: rgba(45,212,191,.1); border-radius: var(--radius); padding: 1.2rem; display: none; border: 1px solid rgba(45,212,191,.3); }
+#object-detail.show { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+#object-detail h3 { color: var(--mint); font-family: 'Poppins', sans-serif; margin-bottom: 1rem; }
+.object-elements-list { display: flex; flex-wrap: wrap; gap: .8rem; }
+.obj-el-tag { background: rgba(45,212,191,.15); border: 1px solid rgba(45,212,191,.3); color: var(--mint); border-radius: var(--radius-sm); padding: .4rem .9rem; font-size: .85rem; font-weight: 600; display: inline-block; }
 
-        .hero-stats {
-            display: flex;
-            gap: 32px;
-            flex-wrap: wrap;
-            margin-bottom: 40px;
-            padding-top: 12px;
-        }
+/* ===== COMPARAÇÃO ===== */
+.compare-controls { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 2rem; }
+.compare-controls select { font-family: 'Inter', sans-serif; font-size: .9rem; padding: .6rem 1rem; border-radius: var(--radius-sm); border: 1px solid #cbd5e1; background: white; cursor: pointer; min-width: 180px; }
+.btn-compare { background: var(--teal); color: white; font-weight: 700; padding: .6rem 1.6rem; border-radius: var(--radius-sm); border: none; cursor: pointer; transition: background var(--transition); }
+.btn-compare:hover { background: var(--petrol); }
+#compare-result { display: none; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem; }
+#compare-result.show { display: grid; }
+.compare-col { background: white; border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.compare-col-header { background: linear-gradient(135deg, var(--petrol), #0d4a47); padding: 1rem 1.2rem; }
+.compare-col-header .c-symbol { background: rgba(45,212,191,.25); color: var(--mint); font-weight: 800; font-size: .8rem; padding: .2rem .7rem; border-radius: var(--radius-sm); display: inline-block; margin-bottom: .3rem; }
+.compare-col-header h3 { font-family: 'Poppins', sans-serif; font-size: 1.2rem; color: white; }
+.compare-col-body { padding: 1.2rem; }
+.compare-row { margin-bottom: 1rem; padding-bottom: .8rem; border-bottom: 1px solid var(--bg-light); }
+.compare-row:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+.compare-row label { display: block; font-size: .7rem; font-weight: 700; color: var(--teal); text-transform: uppercase; margin-bottom: .3rem; }
+.compare-row p { font-size: .88rem; color: var(--petrol); line-height: 1.5; }
 
-        .stat-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            background: #F8FAFC;
-            padding: 10px 20px;
-            border-radius: 60px;
-            border: 1px solid #E2E8F0;
-        }
-
-        .stat-number {
-            font-size: 1.6rem;
-            font-weight: 800;
-            color: #0F2A44;
-        }
-
-        .stat-label {
-            font-size: 0.75rem;
-            color: #0F766E;
-            font-weight: 500;
-        }
-
-        .button-group {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary-lg {
-            background: linear-gradient(105deg, #2DD4BF 0%, #0F766E 100%);
-            border: none;
-            padding: 14px 36px;
-            border-radius: 60px;
-            font-weight: 700;
-            font-size: 1rem;
-            color: white;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            box-shadow: 0 8px 20px rgba(45, 212, 191, 0.3);
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .btn-primary-lg:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 28px rgba(45, 212, 191, 0.4);
-        }
-
-        .btn-secondary-lg {
-            background: white;
-            border: 2px solid #E2E8F0;
-            padding: 14px 36px;
-            border-radius: 60px;
-            font-weight: 600;
-            font-size: 1rem;
-            color: #0F2A44;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 12px;
-        }
-
-        .btn-secondary-lg:hover {
-            border-color: #2DD4BF;
-            background: #F0FDFA;
-            transform: translateY(-2px);
-        }
-
-        /* Cards de destaque rápido */
-        .quick-facts {
-            display: flex;
-            gap: 20px;
-            flex-wrap: wrap;
-            margin-top: 40px;
-            justify-content: space-between;
-        }
-
-        .fact-card {
-            background: linear-gradient(125deg, #FFFFFF, #F9FBFE);
-            border-radius: 24px;
-            padding: 18px 22px;
-            flex: 1;
-            min-width: 160px;
-            border: 1px solid rgba(45, 212, 191, 0.2);
-            transition: all 0.2s;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-        }
-
-        .fact-card:hover {
-            transform: translateY(-4px);
-            border-color: #2DD4BF;
-            box-shadow: 0 12px 20px -10px rgba(45,212,191,0.2);
-        }
-
-        .fact-icon {
-            font-size: 2rem;
-            margin-bottom: 10px;
-        }
-
-        .fact-title {
-            font-weight: 700;
-            color: #0F2A44;
-            margin-bottom: 6px;
-        }
-
-        .fact-text {
-            font-size: 0.75rem;
-            color: #64748B;
-        }
-
-        /* Seção de missões (mantida elegante) */
-        .missions-section {
-            background: white;
-            border-radius: 48px;
-            padding: 40px 44px;
-            margin-top: 32px;
-            box-shadow: 0 12px 30px rgba(0,0,0,0.05);
-        }
-
-        .section-header {
-            margin-bottom: 32px;
-        }
-
-        .section-header h2 {
-            font-size: 2rem;
-            font-weight: 700;
-            color: #0F2A44;
-            margin-bottom: 8px;
-        }
-
-        .section-header p {
-            color: #64748B;
-            font-size: 1rem;
-        }
-
-        .missions-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 28px;
-        }
-
-        .mission-card {
-            background: #FFFFFF;
-            border-radius: 28px;
-            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
-            box-shadow: 0 8px 20px rgba(0,0,0,0.04);
-            border: 1px solid #EFF3F8;
-            cursor: pointer;
-            overflow: hidden;
-        }
-
-        .mission-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 24px 40px -12px rgba(15,42,68,0.2);
-            border-color: #2DD4BF;
-        }
-
-        .card-accent {
-            height: 8px;
-            background: linear-gradient(90deg, #0F2A44, #2DD4BF, #F59E0B);
-        }
-
-        .card-body {
-            padding: 28px;
-        }
-
-        .mission-icon {
-            font-size: 3rem;
-            margin-bottom: 16px;
-        }
-
-        .mission-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            margin-bottom: 8px;
-            color: #0F2A44;
-        }
-
-        .mission-desc {
-            color: #5B6E8C;
-            font-size: 0.85rem;
-            margin: 8px 0;
-            line-height: 1.4;
-        }
-
-        .meta-tags {
-            display: flex;
-            gap: 12px;
-            margin: 18px 0;
-            flex-wrap: wrap;
-        }
-
-        .tag {
-            background: #F1F5F9;
-            padding: 4px 12px;
-            border-radius: 30px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            color: #0F766E;
-        }
-
-        /* Outros estilos (quiz, painel detetive) mantidos e refinados */
-        .quiz-area, .detective-panel {
-            background: white;
-            border-radius: 32px;
-            padding: 28px;
-            box-shadow: 0 12px 28px rgba(0,0,0,0.05);
-        }
-        .progress-bar { background: #E2E8F0; border-radius: 20px; height: 10px; }
-        .progress-fill { background: #2DD4BF; width: 0%; height: 10px; border-radius: 20px; transition: width 0.3s; }
-        .feedback.correct { background: #D1FAE5; color: #065F46; border-left: 6px solid #10B981; }
-        .feedback.wrong { background: #FEE2E2; color: #991B1B; border-left: 6px solid #DC2626; }
-        .alt-item {
-            background: white; border: 1px solid #E2E8F0; border-radius: 60px; padding: 12px 20px;
-            transition: all 0.2s; cursor: pointer;
-        }
-        .alt-item.selected { border-color: #2DD4BF; background: #F0FDFA; }
-        .hidden { display: none; }
-        button:disabled { opacity: 0.6; cursor: not-allowed; }
-        @media (max-width: 780px) {
-            .hero-elegant { padding: 32px 24px; }
-            .hero-title { font-size: 2.5rem; }
-            .missions-section { padding: 24px; }
-        }
-    </style>
+/* ===== DESAFIO ===== */
+#desafio { background: linear-gradient(135deg, var(--petrol), #0d3d5e); text-align: center; padding: 4rem 2rem; }
+#desafio h2 { color: white; font-family: 'Poppins', sans-serif; font-size: clamp(1.5rem, 4vw, 2rem); margin-bottom: 1rem; }
+#challenge-box { background: rgba(45,212,191,.12); border: 1px solid rgba(45,212,191,.35); border-radius: var(--radius); padding: 1.5rem; max-width: 700px; margin: 1.5rem auto 0; display: none; text-align: left; }
+#challenge-box.show { display: block; }
+.challenge-label { font-size: .7rem; font-weight: 700; color: var(--mint); text-transform: uppercase; letter-spacing: 1.5px; display: block; margin-bottom: .6rem; }
+#challenge-text { color: white; font-size: 1rem; line-height: 1.6; }
+footer { background: #070f18; color: rgba(255,255,255,.4); text-align: center; padding: 1.8rem; font-size: .8rem; }
+@media (max-width: 640px) { .modal-grid { grid-template-columns: 1fr; } #compare-result { grid-template-columns: 1fr; } #scoreboard .nav-links { display: none; } .compare-controls { flex-direction: column; align-items: center; } }
+</style>
 </head>
 <body>
-<div class="app-container" id="app">
-    <!-- NOVA TELA HERO ELEGANTE E ROBUSTA -->
-    <div id="heroSection">
-        <div class="hero-elegant">
-            <div class="badge-modern">
-                <span class="icon">🧪</span>
-                <span>LABORATÓRIO DE QUÍMICA · TERRAS RARAS</span>
-            </div>
-            <h1 class="hero-title">Rare Detector<br>Investigative Quiz</h1>
-            <p class="hero-sub">🔍 Investigue pistas, identifique elementos de terras raras e descubra como eles movem o mundo — de celulares a turbinas eólicas.</p>
-            
-            <div class="hero-stats">
-                <div class="stat-item">
-                    <span class="stat-number">17</span>
-                    <span class="stat-label">elementos<br>de terras raras</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">20+</span>
-                    <span class="stat-label">questões<br>investigativas</span>
-                </div>
-                <div class="stat-item">
-                    <span class="stat-number">4</span>
-                    <span class="stat-label">missões<br>científicas</span>
-                </div>
-            </div>
 
-            <div class="button-group">
-                <button class="btn-primary-lg" id="startInvestBtn">
-                    <span>🔬</span> Iniciar investigação
-                </button>
-                <button class="btn-secondary-lg" id="rulesBtn">
-                    <span>📜</span> Ver regras
-                </button>
-            </div>
+<nav id="scoreboard">
+  <div class="logo">⚗ TerraRara | BR × CN</div>
+  <div class="score-area"><span>⭐ Pontos:</span><span id="score-val">0</span></div>
+  <div class="nav-links">
+    <a href="#panorama">Panorama</a><a href="#ciclo">Ciclo</a><a href="#elementos">Elementos</a><a href="#cotidiano">Cotidiano</a><a href="#comparacao">Comparar</a>
+  </div>
+</nav>
 
-            <div class="quick-facts">
-                <div class="fact-card">
-                    <div class="fact-icon">🧲</div>
-                    <div class="fact-title">Ímãs potentes</div>
-                    <div class="fact-text">Neodímio (Nd) em fones e motores</div>
-                </div>
-                <div class="fact-card">
-                    <div class="fact-icon">📱</div>
-                    <div class="fact-title">Telas vibrantes</div>
-                    <div class="fact-text">Európio (Eu) e Térbio (Tb) em cores</div>
-                </div>
-                <div class="fact-card">
-                    <div class="fact-icon">🔋</div>
-                    <div class="fact-title">Baterias verdes</div>
-                    <div class="fact-text">Lantânio (La) em baterias recarregáveis</div>
-                </div>
-                <div class="fact-card">
-                    <div class="fact-icon">🌍</div>
-                    <div class="fact-title">Energia limpa</div>
-                    <div class="fact-text">Disprósio (Dy) em turbinas eólicas</div>
-                </div>
-            </div>
-        </div>
+<section id="hero">
+  <div class="hero-badge">GEOPOLÍTICA + TECNOLOGIA</div>
+  <h1>Terra Rara<br><span>Brasil & China</span></h1>
+  <p>Um mergulho nos elementos que dominam a cadeia produtiva global: quem detém a tecnologia e as reservas? Análise expositiva e comparativa.</p>
+  <div class="hero-btns"><a href="#panorama" class="btn-primary">🌏 Explorar Dados</a><a href="#elementos" class="btn-secondary">🔬 Ver Elementos</a></div>
+</section>
+
+<!-- SEÇÃO 1: PANORAMA GEOPOLÍTICO -->
+<section id="panorama">
+  <div class="section">
+    <div class="section-header"><div class="section-tag">DISPUTA GLOBAL</div><h2>Brasil 🇧🇷 vs. China 🇨🇳</h2><p>Potenciais opostos: enquanto a China domina o refino e a cadeia de valor, o Brasil guarda a terceira maior reserva do mundo, ainda inexplorada comercialmente.</p></div>
+    <div class="geo-wrapper">
+      <div class="geo-card"><div class="geo-header china"><div class="geo-icon">🇨🇳</div><h3>China</h3><p>✦ Monopólio do processamento ✦</p></div><div class="geo-body"><ul><li><strong>Produção mundial:</strong> ~70% da mineração, 90% do refino.</li><li><strong>Estratégia:</strong> Controle de patentes, cotas de exportação e estoques nacionais.</li><li><strong>Elementos-chave:</strong> Neodímio, Disprósio, Térbio (ímãs críticos para defensivos e carros elétricos).</li><li><strong>Riscos:</strong> Poluição severa em Baotou (Mongólia Interior) e tensões comerciais.</li></ul></div></div>
+      <div class="geo-card"><div class="geo-header brazil"><div class="geo-icon">🇧🇷</div><h3>Brasil</h3><p>✦ Reserva estratégica adormecida ✦</p></div><div class="geo-body"><ul><li><strong>Reservas:</strong> 3º maior do mundo (~22 milhões de toneladas - USGS).</li><li><strong>Potencial:</strong> Depósitos de Nb e terras raras leves (em Minas Gerais, Goiás e Amazonas).</li><li><strong>Desafio:</strong> Baixo investimento em separação de terras raras pesadas; dependência tecnológica.</li><li><strong>Movimento recente:</strong> Projetos em Araxá (MG) e Pitinga (AM) visam quebrar o monopólio chinês.</li></ul></div></div>
     </div>
+  </div>
+</section>
 
-    <!-- MISSÕES (agora dentro de uma seção refinada) -->
-    <div id="missionsSection" class="missions-section hidden">
-        <div class="section-header">
-            <h2>📌 Escolha sua missão investigativa</h2>
-            <p>Selecione uma área tecnológica para desvendar quais terras raras estão escondidas.</p>
-        </div>
-        <div class="missions-grid" id="missionsGrid"></div>
+<!-- SEÇÃO 2: CICLO PRODUTIVO -->
+<section id="ciclo">
+  <div class="section" style="background: var(--bg-light); border-radius: 32px; margin-bottom: 1rem;">
+    <div class="section-header"><div class="section-tag">CIÊNCIA & INDÚSTRIA</div><h2>🌍 Da Mina ao Smartphone</h2><p>O longo e complexo caminho das terras raras: por que a China lidera não apenas na mineração, mas no refino de alta pureza.</p></div>
+    <div class="process-steps">
+      <div class="step"><span class="step-icon">⛏️</span><h4>1. Mineração</h4><p>Extração de monazita, bastnasita e xenotimo. Brasil detém grande potencial em minerais pesados.</p></div>
+      <div class="step"><span class="step-icon">⚗️</span><h4>2. Separação</h4><p>Processo químico complexo (centenas de etapas) para isolar cada elemento. 90% feito na China.</p></div>
+      <div class="step"><span class="step-icon">🧲</span><h4>3. Metalurgia</h4><p>Transformação em ligas, ímãs e pós. Tecnologia dominada por empresas chinesas e japonesas.</p></div>
+      <div class="step"><span class="step-icon">📱</span><h4>4. Alta tecnologia</h4><p>Motores, telas, baterias, turbinas e dispositivos médicos.</p></div>
     </div>
+    <div class="impact-grid" style="margin-top: 2rem;">
+      <div class="impact-item"><h4>⚠️ Impacto Ambiental na China</h4><p>A cidade de Baotou, maior base de terras raras do mundo, acumulou lagoas de resíduos tóxicos (radioativos: tório, urânio). Emissões de ácido fluorídrico e metais pesados afetam saúde local.</p></div>
+      <div class="impact-item"><h4>🌿 O Potencial do Brasil</h4><p>Com regulação mais rígida e depósitos de terras raras leves, o Brasil pode desenvolver mineração sustentável usando novas tecnologias de extração mais limpas, mas ainda precisa de investimento em P&D.</p></div>
+    </div>
+  </div>
+</section>
 
-    <!-- QUIZ e painel detetive -->
-    <div id="quizContainer" class="hidden"></div>
-    <div id="detectivePanel" class="detective-panel hidden" style="margin-top: 24px;">
-        <div style="display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between;">
-            <div style="flex:2; min-width:200px;">
-                <h3>📓 Caderno do Detetive</h3>
-                <p><strong>🔬 Elementos descobertos:</strong> <span id="discoveredElements">—</span></p>
-                <p><strong>✅ Acertos:</strong> <span id="scoreCount">0</span> | <strong>❓ Pistas usadas:</strong> <span id="cluesUsedCount">0</span></p>
-                <p><strong>🏆 Pontuação total:</strong> <span id="totalPointsDisplay">0</span> pts</p>
-            </div>
-            <div style="flex:1.5; background:#F8FAFC; border-radius: 20px; padding: 16px;">
-                <h4>🏅 Ranking Local</h4>
-                <div id="rankingList">Carregando...</div>
-                <button id="clearRankingBtn" class="btn-secondary-lg" style="margin-top: 10px; font-size:0.7rem; padding: 6px 12px;">Limpar histórico</button>
-            </div>
-        </div>
-        <div style="margin-top: 20px;">
-            <button id="challengeBtn" class="btn-secondary-lg" style="padding: 10px 20px;">🎲 Desafio da Turma - Gerar caso investigativo</button>
-            <div id="challengeOutput" style="margin-top: 12px; background:#F1F5F9; padding:12px; border-radius:20px; font-size:0.9rem;"></div>
-        </div>
+<!-- SEÇÃO DOS ELEMENTOS -->
+<section id="elementos">
+  <div class="section">
+    <div class="section-header"><div class="section-tag">ELEMENTOS CRÍTICOS</div><h2>Os 8 elementos estratégicos</h2><p>Clique em explorar e responda o quiz para acumular pontos.</p></div>
+    <div class="cards-grid" id="cards-container"></div>
+  </div>
+</section>
+
+<!-- SEÇÃO CONEXÃO REAL (OBJETOS) -->
+<section id="cotidiano">
+  <div class="section">
+    <div class="section-header"><div class="section-tag">CONEXÃO REAL</div><h2>Terras Raras no Seu Dia a Dia</h2><p>Clique em qualquer objeto para descobrir quais elementos estão dentro dele.</p></div>
+    <div class="objects-grid" id="objects-container"></div>
+    <div id="object-detail">
+      <h3 id="obj-detail-title"></h3>
+      <div class="object-elements-list" id="obj-elements-list"></div>
     </div>
-</div>
+  </div>
+</section>
+
+<!-- SEÇÃO COMPARATIVO TÉCNICO -->
+<section id="comparacao">
+  <div class="section">
+    <div class="section-header"><div class="section-tag">COMPARATIVO TÉCNICO</div><h2>Compare Dois Elementos</h2><p>Selecione dois elementos e veja as diferenças lado a lado.</p></div>
+    <div class="compare-controls">
+      <select id="compare-a"></select>
+      <select id="compare-b"></select>
+      <button class="btn-compare" id="btn-compare">Comparar →</button>
+    </div>
+    <div id="compare-result"></div>
+  </div>
+</section>
+
+<!-- LINHA DO TEMPO -->
+<section style="background: var(--white);">
+  <div class="section">
+    <div class="section-header"><div class="section-tag">HISTÓRIA E CONTROLE</div><h2>Linha do Tempo Estratégica</h2><p>Como as terras raras se tornaram arma geopolítica.</p></div>
+    <div class="timeline">
+      <div class="timeline-item"><div class="timeline-year">1980-90</div><div class="timeline-desc">China começa a explorar Baotou e oferece preços baixíssimos, fechando minas nos EUA e Europa.</div><div class="timeline-tag">Domínio inicial</div></div>
+      <div class="timeline-item"><div class="timeline-year">2010</div><div class="timeline-desc">Disputa com Japão: China impõe embargo de exportação de terras raras, disparando preços e alertando o Ocidente.</div><div class="timeline-tag">Choque de oferta</div></div>
+      <div class="timeline-item"><div class="timeline-year">2012</div><div class="timeline-desc">Brasil reativa mapeamento de terras raras; grandes projetos em Minas Gerais (Carbonatos) começam a ser estudados.</div><div class="timeline-tag">Potencial brasileiro</div></div>
+      <div class="timeline-item"><div class="timeline-year">2021-2024</div><div class="timeline-desc">EUA, Europa e Brasil anunciam planos para cadeias próprias de refino; Projeto "Terra Rara Sustentável" no Brasil atrai investimentos chineses e canadenses.</div><div class="timeline-tag">Nova rota</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- DESAFIO FINAL -->
+<section id="desafio">
+  <div class="section-tag" style="background:rgba(45,212,191,.2);color:var(--mint); display:inline-block;">MISSÃO GEOPOLÍTICA</div>
+  <h2>Desafio: Qual o futuro do Brasil?</h2>
+  <button class="btn-primary" id="btn-challenge">🎲 Gerar desafio reflexivo</button>
+  <div id="challenge-box"><span class="challenge-label">📌 Reflexão</span><p id="challenge-text"></p></div>
+</section>
+
+<footer><p>Terra Rara Explorer · Conteúdo expositivo Brasil-China · Tecnologia e soberania mineral</p></footer>
+
+<!-- MODAL -->
+<div id="modal-overlay"><div id="modal"><div class="modal-header"><button class="modal-close" id="modalCloseBtn">✕</button><span id="modal-icon"></span> <span id="modal-sym"></span><div id="modal-el-name"></div><div id="modal-atomic"></div></div><div class="modal-body"><div class="modal-grid"><div class="modal-info-card"><label>Onde é usado</label><p id="modal-used"></p></div><div class="modal-info-card"><label>Importância</label><p id="modal-why"></p></div></div><div class="modal-risk"><label>⚠ Risco ambiental</label><p id="modal-risk"></p></div><div class="modal-curiosity"><label>💡 Curiosidade</label><p id="modal-curiosity"></p></div><button class="btn-quiz" id="btn-start-quiz">🎯 Iniciar quiz</button></div><div id="quiz-area"><div class="quiz-question" id="quiz-q"></div><div id="quiz-opts"></div><div class="quiz-feedback" id="quiz-feedback"></div></div></div></div>
 
 <script>
-    // ======================== BANCO DE PERGUNTAS ========================
-    const questionsDB = {
-        celular: [
-            { text: "Pista 1: Este elemento é usado em ímãs muito potentes presentes em fones de ouvido e alto-falantes de celular. Qual é ele?", options: ["Neodímio", "Európio", "Lantânio", "Cério"], correct: "Neodímio", explanation: "Correto! O Neodímio (Nd) produz os ímãs de terras raras mais fortes, essenciais para miniaturizar fones e alto-falantes.", hint: "Pertence aos lantanídeos, símbolo Nd." },
-            { text: "Pista 2: Qual elemento é responsável pela cor vermelha intensa nas telas OLED?", options: ["Térbio", "Európio", "Ítrio", "Praseodímio"], correct: "Európio", explanation: "Correto! O Európio (Eu) é usado como fósforo vermelho em telas e lâmpadas LED.", hint: "Símbolo Eu, produz luminescência vermelha." },
-            { text: "Qual terra rara melhora a eficiência de lentes de câmera em smartphones?", options: ["Lantânio", "Gadolínio", "Disprósio", "Samário"], correct: "Lantânio", explanation: "Lantânio (La) é usado em lentes de alta qualidade para reduzir aberrações cromáticas.", hint: "Seu nome vem do grego 'estar escondido'." },
-            { text: "Elemento usado como dopante para dar cor verde em displays?", options: ["Európio", "Térbio", "Neodímio", "Cério"], correct: "Térbio", explanation: "Térbio (Tb) produz fósforo verde em monitores e lâmpadas fluorescentes.", hint: "Seu símbolo é Tb, da série dos lantanídeos." }
-        ],
-        carro: [
-            { text: "Ímãs de tração em carros elétricos usam fortemente qual elemento?", options: ["Neodímio", "Lantânio", "Cério", "Promécio"], correct: "Neodímio", explanation: "Motores de carros elétricos usam ímãs de neodímio para máxima eficiência e torque.", hint: "Magnético, símbolo Nd." },
-            { text: "Qual terra rara é adicionada para que ímãs não percam magnetismo em altas temperaturas?", options: ["Disprósio", "Gadolínio", "Európio", "Escândio"], correct: "Disprósio", explanation: "Disprósio (Dy) aumenta a resistência térmica dos ímãs, crucial para motores de EVs.", hint: "Símbolo Dy, usado em ímãs de alta performance." },
-            { text: "Baterias de carros elétricos híbridos (NiMH) utilizam qual elemento no eletrodo positivo?", options: ["Lantânio", "Neodímio", "Térbio", "Ítrio"], correct: "Lantânio", explanation: "Lantânio é componente chave em baterias NiMH, armazenando hidrogênio.", hint: "Usado em baterias recarregáveis." },
-            { text: "Catalisadores de conversores catalíticos em automóveis contêm qual terra rara para reduzir emissões?", options: ["Cério", "Európio", "Praseodímio", "Samário"], correct: "Cério", explanation: "Cério (Ce) armazena e libera oxigênio, ajudando a quebrar poluentes.", hint: "Elemento mais abundante entre terras raras, símbolo Ce." }
-        ],
-        eolica: [
-            { text: "Geradores de turbinas eólicas geralmente usam ímãs permanentes de...", options: ["Neodímio", "Ferro puro", "Cobalto", "Lítio"], correct: "Neodímio", explanation: "Turbinas eólicas offshore usam ímãs de neodímio para gerar eletricidade sem ímãs eletroímãs pesados.", hint: "Ímã mais forte disponível." },
-            { text: "Disprósio é vital em turbinas eólicas porque...", options: ["Evita desmagnetização por calor", "Aumenta a voltagem", "Reduz o peso", "Barateia custo"], correct: "Evita desmagnetização por calor", explanation: "Disprósio mantém propriedades magnéticas em altas temperaturas em grandes turbinas.", hint: "Resistência térmica." },
-            { text: "Qual impacto ambiental da mineração de terras raras é uma preocupação?", options: ["Resíduos radioativos e ácidos", "Derrubada de árvores apenas", "Poluição sonora", "Consumo excessivo de água doce"], correct: "Resíduos radioativos e ácidos", explanation: "Mineração gera subprodutos tóxicos e radioativos (tório, urânio).", hint: "Contaminação química grave." },
-            { text: "Reciclagem de terras raras a partir de turbinas obsoletas ajuda a...", options: ["Reduzir dependência de mineração", "Aumentar eficiência", "Baixar preço do cobre", "Gerar mais resíduos"], correct: "Reduzir dependência de mineração", explanation: "Reciclagem diminui impacto ambiental e risco geopolítico.", hint: "Sustentabilidade." }
-        ],
-        tela: [
-            { text: "Qual elemento emite luz vermelha em telas LED e QLED?", options: ["Európio", "Térbio", "Cério", "Lantânio"], correct: "Európio", explanation: "Európio (Eu³⁺) produz fósforo vermelho vivo em televisores e telas.", hint: "Cor do amor ❤️." },
-            { text: "Fósforo verde em displays geralmente contém qual elemento?", options: ["Térbio", "Európio", "Neodímio", "Cério"], correct: "Térbio", explanation: "Térbio (Tb) gera tom esmeralda em monitores de alta qualidade.", hint: "Tb na tabela periódica." },
-            { text: "Ítrio é usado em telas porque...", options: ["Forma fósforos YAG com excelente brilho", "Conduz eletricidade", "Absorve radiação UV", "Aumenta contraste"], correct: "Forma fósforos YAG com excelente brilho", explanation: "Ítrio combinado com európio/térbio forma cristais eficientes para iluminação.", hint: "YAG = granada de ítrio e alumínio." },
-            { text: "Polimento de lentes e telas de celular utiliza qual terra rara?", options: ["Cério", "Lantânio", "Praseodímio", "Gadolínio"], correct: "Cério", explanation: "Óxido de cério (CeO₂) é abrasivo fino para polimento de precisão.", hint: "Usado para dar brilho." }
-        ]
-    };
+// ===================== DADOS COMPLETOS =====================
+const elements = [
+  { id:'nd', icon:'🧲', name:'Neodímio', symbol:'Nd', atomic:60, app:'Ímãs de alta potência, motores elétricos', used:'Motores de carros elétricos, turbinas eólicas, fones de ouvido', why:'Produz os ímãs permanentes mais potentes do mundo', risk:'Mineração gera resíduos radioativos e contamina solo', curiosity:'Um ímã de Nd-Fe-B do tamanho de um dado suspende mais de 1000x seu peso', quiz:{q:'Qual é a principal aplicação do neodímio?', opts:['Produção de ímãs permanentes potentes','Fabricação de sal de cozinha','Produção de vidro comum'], correct:0, explanation:'Neodímio forma ímãs de NdFeB, essenciais para carros elétricos e turbinas.'}},
+  { id:'la', icon:'🔋', name:'Lantânio', symbol:'La', atomic:57, app:'Baterias de níquel-metal-hidreto', used:'Carros híbridos, lentes de câmeras', why:'Armazena hidrogênio com eficiência em baterias', risk:'Extração degrada ecossistemas', curiosity:'Toyota Prius usa cerca de 10 kg de lantânio na bateria', quiz:{q:'Para que o lantânio é usado em baterias de carros híbridos?', opts:['Isolante térmico','Armazenar hidrogênio na bateria NiMH','Conduzir eletricidade'], correct:1, explanation:'Lantânio armazena hidrogênio nas baterias de níquel-metal-hidreto.'}},
+  { id:'ce', icon:'🚗', name:'Cério', symbol:'Ce', atomic:58, app:'Catalisadores automotivos', used:'Conversores catalíticos, polimento de telas', why:'Reduz emissões de gases poluentes', risk:'Produção concentrada na China', curiosity:'Cério pega fogo espontaneamente ao contato com o ar', quiz:{q:'O cério é amplamente utilizado em:', opts:['Catalisadores de escapamento','Produção de plástico','Fertilizantes'], correct:0, explanation:'Cério é componente essencial em conversores catalíticos de carros.'}},
+  { id:'eu', icon:'📺', name:'Európio', symbol:'Eu', atomic:63, app:'Fósforos para telas', used:'Telas de TV, LEDs, notas de segurança', why:'Produz cores vermelho e azul vibrantes', risk:'Metal raro e caro', curiosity:'Brilha sob luz UV — usado em notas de euro', quiz:{q:'Qual é a função do európio nas telas de TV?', opts:['Produzir cores vermelha e azul','Fabricar o vidro','Alimentar processador'], correct:0, explanation:'Európio emite luz vermelha e azul quando excitado.'}},
+  { id:'dy', icon:'⚙️', name:'Disprósio', symbol:'Dy', atomic:66, app:'Estabilização de ímãs', used:'Motores elétricos, lasers', why:'Mantém ímãs de neodímio em altas temperaturas', risk:'Extremamente escasso', curiosity:'Nome grego "difícil de alcançar"', quiz:{q:'Por que o disprósio é valioso para carros elétricos?', opts:['Estabiliza ímãs em altas temperaturas','É o metal mais leve','Brilha no escuro'], correct:0, explanation:'Disprósio mantém ímãs funcionando em motores quentes.'}},
+  { id:'tb', icon:'💡', name:'Térbio', symbol:'Tb', atomic:65, app:'LEDs verdes', used:'Iluminação LED, sonar', why:'Emite luz verde eficiente', risk:'Extremamente raro', curiosity:'Descoberto em 1843 na Suécia', quiz:{q:'O térbio é usado principalmente na produção de:', opts:['LEDs de cor verde','Tintas para construção','Medicamentos'], correct:0, explanation:'Térbio emite luz verde eficiente em LEDs.'}},
+  { id:'y', icon:'🔬', name:'Ítrio', symbol:'Y', atomic:39, app:'LEDs brancos, supercondutores', used:'LEDs brancos, lasers médicos', why:'Permite luz branca eficiente em LEDs', risk:'Lama radioativa na mineração', curiosity:'Primeiro elemento das terras raras isolado (1794)', quiz:{q:'Para que o ítrio é fundamental na tecnologia atual?', opts:['LEDs brancos e supercondutores','Produção de sal','Fabricação de couro'], correct:0, explanation:'Ítrio é essencial para LEDs de luz branca.'}},
+  { id:'pr', icon:'✈️', name:'Praseodímio', symbol:'Pr', atomic:59, app:'Óculos de proteção', used:'Óculos para soldadores, ligas de ímãs', why:'Filtra radiação intensa', risk:'Subproduto da mineração', curiosity:'Vidro colorido amarelo-esverdeado', quiz:{q:'O praseodímio é utilizado em óculos de proteção para:', opts:['Soldadores, filtrando radiação','Nadadores','Ciclistas'], correct:0, explanation:'Praseodímio filtra luz intensa em óculos de solda.'}}
+];
 
-    const missionsMeta = {
-        celular: { name: "Missão Celular", icon: "📱", qty: 4, difficulty: "Fácil", desc: "Investigue elementos em smartphones, telas e câmeras." },
-        carro: { name: "Missão Carro Elétrico", icon: "🚗", qty: 4, difficulty: "Médio", desc: "Motores, baterias e catalisadores." },
-        eolica: { name: "Missão Turbina Eólica", icon: "🌬️", qty: 4, difficulty: "Médio", desc: "Energia limpa e ímãs gigantes." },
-        tela: { name: "Missão Tela e Iluminação", icon: "🖥️", qty: 4, difficulty: "Fácil", desc: "Cores vibrantes e fósforos." }
-    };
+const objects = [
+  { icon:'📱', name:'Celular', elements:[{sym:'Nd',desc:'Ímã do alto-falante'},{sym:'Eu',desc:'Cores da tela'},{sym:'Y',desc:'LED branco'},{sym:'Ce',desc:'Polimento do vidro'}]},
+  { icon:'🎧', name:'Fone Bluetooth', elements:[{sym:'Nd',desc:'Ímã potente do driver'},{sym:'Dy',desc:'Estabiliza o ímã'}]},
+  { icon:'🚗', name:'Carro Elétrico', elements:[{sym:'Nd',desc:'Motor de tração'},{sym:'Dy',desc:'Estabilizador térmico'},{sym:'La',desc:'Bateria NiMH'},{sym:'Ce',desc:'Catalisador'}]},
+  { icon:'🌬️', name:'Turbina Eólica', elements:[{sym:'Nd',desc:'Gerador de ímãs'},{sym:'Dy',desc:'Estabilidade térmica'}]},
+  { icon:'📺', name:'TV / Monitor', elements:[{sym:'Eu',desc:'Fósforo vermelho/azul'},{sym:'Tb',desc:'Fósforo verde'},{sym:'Y',desc:'Backlight LED'}]},
+  { icon:'💡', name:'Lâmpada LED', elements:[{sym:'Y',desc:'Fósforo branco'},{sym:'Eu',desc:'Espectro vermelho'},{sym:'Tb',desc:'Espectro verde'}]}
+];
 
-    let currentMissionId = null;
-    let currentQuestions = [];
-    let currentIndex = 0;
-    let score = 0;
-    let cluesUsedInMission = 0;
-    let correctAnswersCount = 0;
-    let selectedAlternative = null;
-    let waitingFeedback = false;
+const challenges = [
+  'Explique como o neodímio é essencial para carros elétricos e por que isso importa para o futuro energético.',
+  'Compare o uso do európio em telas com o térbio em LEDs — quais as semelhanças?',
+  'Defenda uma solução para reduzir impactos ambientais da mineração sem prejudicar a tecnologia.',
+  'Escolha dois elementos e explique como colaboram no mesmo produto.',
+  'Se as reservas de disprósio se esgotassem, quais tecnologias seriam mais afetadas?',
+  'Por que países com reservas de terras raras têm vantagem geopolítica?',
+  'Vale a pena reciclar celulares velhos para recuperar terras raras? Fundamente.',
+  'Explique o paradoxo: essenciais para tecnologias verdes, mas mineração prejudicial ao meio ambiente.'
+];
 
-    const heroDiv = document.getElementById('heroSection');
-    const missionsDiv = document.getElementById('missionsSection');
-    const quizContainer = document.getElementById('quizContainer');
-    const detectivePanel = document.getElementById('detectivePanel');
+let score = 0;
+let currentElement = null;
+let quizAnswered = false;
 
-    function showElement(el) { el.classList.remove('hidden'); }
-    function hideElement(el) { el.classList.add('hidden'); }
+// ========== RENDERIZAÇÕES ==========
+function renderCards() {
+  const container = document.getElementById('cards-container');
+  container.innerHTML = elements.map(el => `
+    <div class="element-card" data-id="${el.id}">
+      <div class="card-top"></div>
+      <div class="card-body">
+        <span class="card-icon">${el.icon}</span>
+        <span class="card-symbol">${el.symbol} · ${el.atomic}</span>
+        <div class="card-name">${el.name}</div>
+        <div class="card-app">${el.app}</div>
+        <button class="btn-explore" data-id="${el.id}">🔍 Explorar</button>
+      </div>
+    </div>
+  `).join('');
+}
 
-    function renderMissions() {
-        const grid = document.getElementById('missionsGrid');
-        grid.innerHTML = '';
-        for (const [id, meta] of Object.entries(missionsMeta)) {
-            const card = document.createElement('div');
-            card.className = 'mission-card';
-            card.innerHTML = `
-                <div class="card-accent"></div>
-                <div class="card-body">
-                    <div class="mission-icon">${meta.icon}</div>
-                    <div class="mission-title">${meta.name}</div>
-                    <div class="mission-desc">${meta.desc}</div>
-                    <div class="meta-tags">
-                        <span class="tag">📋 ${meta.qty} perguntas</span>
-                        <span class="tag">🎯 ${meta.difficulty}</span>
-                    </div>
-                    <button class="btn-primary-lg start-mission-btn" data-mission="${id}" style="margin-top: 12px; padding: 10px 20px; font-size:0.9rem;">🔍 Investigar</button>
-                </div>
-            `;
-            grid.appendChild(card);
-        }
-        document.querySelectorAll('.start-mission-btn').forEach(btn => {
-            btn.addEventListener('click', (e) => {
-                const missionId = btn.getAttribute('data-mission');
-                startMission(missionId);
-            });
-        });
-    }
+function renderObjects() {
+  const container = document.getElementById('objects-container');
+  container.innerHTML = objects.map((obj, i) => `
+    <div class="object-card" data-idx="${i}">
+      <span class="object-icon">${obj.icon}</span>
+      <div class="object-name">${obj.name}</div>
+    </div>
+  `).join('');
+}
 
-    function startMission(missionId) {
-        currentMissionId = missionId;
-        currentQuestions = [...questionsDB[missionId]];
-        currentIndex = 0;
-        score = 0;
-        cluesUsedInMission = 0;
-        correctAnswersCount = 0;
-        updateDetectiveStats();
-        showQuizScreen();
-        renderCurrentQuestion();
-    }
+function renderCompareSelects() {
+  const selA = document.getElementById('compare-a');
+  const selB = document.getElementById('compare-b');
+  const options = elements.map(el => `<option value="${el.id}">${el.icon} ${el.name} (${el.symbol})</option>`).join('');
+  selA.innerHTML = options;
+  selB.innerHTML = options;
+  if(elements.length > 1) selB.selectedIndex = 1;
+}
 
-    function showQuizScreen() {
-        hideElement(heroDiv);
-        hideElement(missionsDiv);
-        showElement(quizContainer);
-        showElement(detectivePanel);
-        buildQuizInterface();
-    }
+// ========== MODAL ==========
+function openModal(id) {
+  const el = elements.find(e => e.id === id);
+  if(!el) return;
+  currentElement = el;
+  quizAnswered = false;
+  
+  document.getElementById('modal-icon').textContent = el.icon;
+  document.getElementById('modal-sym').textContent = el.symbol;
+  document.getElementById('modal-el-name').textContent = el.name;
+  document.getElementById('modal-atomic').textContent = `Número atômico: ${el.atomic}`;
+  document.getElementById('modal-used').textContent = el.used;
+  document.getElementById('modal-why').textContent = el.why;
+  document.getElementById('modal-risk').textContent = el.risk;
+  document.getElementById('modal-curiosity').textContent = el.curiosity;
+  
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('btn-start-quiz').style.display = 'block';
+  document.getElementById('quiz-feedback').className = 'quiz-feedback';
+  document.getElementById('quiz-feedback').innerHTML = '';
+  document.getElementById('quiz-opts').innerHTML = '';
+  
+  document.getElementById('modal-overlay').classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
 
-    function buildQuizInterface() {
-        quizContainer.innerHTML = `
-            <div class="quiz-area">
-                <div style="display: flex; justify-content: space-between; flex-wrap:wrap;">
-                    <h3>🔬 ${missionsMeta[currentMissionId].name}</h3>
-                    <div>⭐ Pontuação: <span id="quizScore">0</span></div>
-                </div>
-                <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
-                <div>Questão <span id="qCounter">1</span> / ${currentQuestions.length}</div>
-                <div id="questionDynamicArea"></div>
-                <div style="margin-top: 20px; display: flex; gap: 12px; flex-wrap:wrap;">
-                    <button id="clueButton" class="btn-secondary-lg" style="padding: 10px 24px;">🔎 Ver pista</button>
-                    <button id="confirmBtn" class="btn-primary-lg" style="padding: 10px 24px;">Confirmar resposta</button>
-                </div>
-                <div id="feedbackMsg" class="hidden"></div>
-                <button id="nextQuestionBtn" class="btn-secondary-lg hidden" style="margin-top: 16px;">Próxima pergunta →</button>
-            </div>
-        `;
-        document.getElementById('confirmBtn').addEventListener('click', confirmAnswer);
-        document.getElementById('clueButton').addEventListener('click', useClue);
-        document.getElementById('nextQuestionBtn')?.addEventListener('click', nextQuestion);
-        updateQuizUI();
-    }
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('active');
+  document.body.style.overflow = '';
+  currentElement = null;
+}
 
-    function renderCurrentQuestion() {
-        if (!currentQuestions[currentIndex]) return;
-        const q = currentQuestions[currentIndex];
-        const area = document.getElementById('questionDynamicArea');
-        area.innerHTML = `
-            <div style="background:#F8FAFC; border-radius: 28px; padding: 28px; margin: 20px 0;">
-                <div style="font-size: 1.4rem; font-weight:600; margin-bottom:24px;">🕵️‍♂️ ${q.text}</div>
-                <div id="alternativesList" style="display:flex; flex-direction:column; gap:12px;"></div>
-            </div>
-        `;
-        const altContainer = document.getElementById('alternativesList');
-        q.options.forEach(opt => {
-            const altDiv = document.createElement('div');
-            altDiv.className = 'alt-item';
-            altDiv.innerHTML = `<span style="font-weight:500;">${opt}</span>`;
-            altDiv.addEventListener('click', () => {
-                if (waitingFeedback) return;
-                document.querySelectorAll('.alt-item').forEach(a => a.classList.remove('selected'));
-                altDiv.classList.add('selected');
-                selectedAlternative = opt;
-            });
-            altContainer.appendChild(altDiv);
-        });
-        document.getElementById('feedbackMsg').classList.add('hidden');
-        document.getElementById('nextQuestionBtn')?.classList.add('hidden');
-        waitingFeedback = false;
-        selectedAlternative = null;
-        updateQuizUI();
-    }
+function startQuiz() {
+  if(!currentElement || quizAnswered) return;
+  const q = currentElement.quiz;
+  document.getElementById('btn-start-quiz').style.display = 'none';
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('quiz-q').textContent = q.q;
+  
+  document.getElementById('quiz-opts').innerHTML = q.opts.map((opt, i) => `
+    <button class="quiz-option" data-idx="${i}">${String.fromCharCode(65+i)}) ${opt}</button>
+  `).join('');
+}
 
-    function updateQuizUI() {
-        document.getElementById('quizScore').innerText = score;
-        document.getElementById('qCounter').innerText = currentIndex+1;
-        const percent = ((currentIndex) / currentQuestions.length) * 100;
-        document.getElementById('progressFill').style.width = `${percent}%`;
-    }
+function answerQuiz(selectedIdx) {
+  if(quizAnswered) return;
+  quizAnswered = true;
+  const q = currentElement.quiz;
+  const opts = document.querySelectorAll('.quiz-option');
+  const fb = document.getElementById('quiz-feedback');
+  
+  opts.forEach(btn => btn.disabled = true);
+  opts[q.correct].classList.add('correct');
+  
+  if(selectedIdx === q.correct) {
+    score += 10;
+    document.getElementById('score-val').textContent = score;
+    fb.className = 'quiz-feedback correct show';
+    fb.innerHTML = `🎉 Correto! +10 pontos. ${q.explanation}`;
+  } else {
+    opts[selectedIdx].classList.add('wrong');
+    fb.className = 'quiz-feedback wrong show';
+    fb.innerHTML = `❌ Incorreto. ${q.explanation}`;
+  }
+}
 
-    function useClue() {
-        if (waitingFeedback) return;
-        const q = currentQuestions[currentIndex];
-        if (q.hint) {
-            alert(`🔍 PISTA: ${q.hint}`);
-            cluesUsedInMission++;
-            if (currentQuestions[currentIndex].penaltyPending !== true) currentQuestions[currentIndex].penaltyPending = true;
-            updateDetectiveStats();
-        } else alert("Nenhuma pista disponível.");
-    }
+// ========== OBJETOS ==========
+function showObjectDetail(idx) {
+  const obj = objects[idx];
+  document.querySelectorAll('.object-card').forEach(card => card.classList.remove('active'));
+  document.querySelectorAll('.object-card')[idx]?.classList.add('active');
+  
+  document.getElementById('obj-detail-title').innerHTML = `${obj.icon} ${obj.name} usa estas terras raras:`;
+  document.getElementById('obj-elements-list').innerHTML = obj.elements.map(e => `
+    <div><span class="obj-el-tag">${e.sym}</span> — ${e.desc}</div>
+  `).join('');
+  
+  document.getElementById('object-detail').classList.add('show');
+}
 
-    function confirmAnswer() {
-        if (waitingFeedback || !selectedAlternative) { if(!selectedAlternative) alert("Selecione uma resposta."); return; }
-        const q = currentQuestions[currentIndex];
-        const isCorrect = (selectedAlternative === q.correct);
-        let pointsEarned = 0;
-        if (isCorrect) {
-            let base = q.penaltyPending ? 12 : 20;
-            pointsEarned = base;
-            score += pointsEarned;
-            correctAnswersCount++;
-            if(q.penaltyPending) delete q.penaltyPending;
-            showFeedback(true, q.explanation, pointsEarned);
-        } else {
-            showFeedback(false, `❌ Incorreto! A resposta correta é ${q.correct}. ${q.explanation}`, 0);
-        }
-        waitingFeedback = true;
-        document.getElementById('confirmBtn').disabled = true;
-        document.getElementById('clueButton').disabled = true;
-        updateDetectiveStats();
-        document.getElementById('quizScore').innerText = score;
-        document.getElementById('nextQuestionBtn')?.classList.remove('hidden');
-    }
+// ========== COMPARAÇÃO ==========
+function compareElements() {
+  const idA = document.getElementById('compare-a').value;
+  const idB = document.getElementById('compare-b').value;
+  if(idA === idB) { alert('Selecione dois elementos diferentes!'); return; }
+  
+  const a = elements.find(e => e.id === idA);
+  const b = elements.find(e => e.id === idB);
+  
+  const resultDiv = document.getElementById('compare-result');
+  resultDiv.innerHTML = `
+    <div class="compare-col">
+      <div class="compare-col-header">
+        <span class="c-symbol">${a.symbol} · ${a.atomic}</span>
+        <h3>${a.icon} ${a.name}</h3>
+      </div>
+      <div class="compare-col-body">
+        <div class="compare-row"><label>Aplicação principal</label><p>${a.app}</p></div>
+        <div class="compare-row"><label>Importância</label><p>${a.why}</p></div>
+        <div class="compare-row"><label>Risco ambiental</label><p>${a.risk}</p></div>
+        <div class="compare-row"><label>Onde é usado</label><p>${a.used}</p></div>
+      </div>
+    </div>
+    <div class="compare-col">
+      <div class="compare-col-header">
+        <span class="c-symbol">${b.symbol} · ${b.atomic}</span>
+        <h3>${b.icon} ${b.name}</h3>
+      </div>
+      <div class="compare-col-body">
+        <div class="compare-row"><label>Aplicação principal</label><p>${b.app}</p></div>
+        <div class="compare-row"><label>Importância</label><p>${b.why}</p></div>
+        <div class="compare-row"><label>Risco ambiental</label><p>${b.risk}</p></div>
+        <div class="compare-row"><label>Onde é usado</label><p>${b.used}</p></div>
+      </div>
+    </div>
+  `;
+  resultDiv.classList.add('show');
+  resultDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
-    function showFeedback(isCorrect, message, points) {
-        const fb = document.getElementById('feedbackMsg');
-        fb.classList.remove('hidden');
-        fb.className = `feedback ${isCorrect ? 'correct' : 'wrong'}`;
-        fb.innerHTML = isCorrect ? `✅ ${message} <strong>(+${points} pts)</strong>` : `⚠️ ${message}`;
-    }
+function generateChallenge() {
+  const random = challenges[Math.floor(Math.random() * challenges.length)];
+  document.getElementById('challenge-text').textContent = random;
+  document.getElementById('challenge-box').classList.add('show');
+  document.getElementById('challenge-box').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
 
-    function nextQuestion() {
-        if (currentIndex + 1 < currentQuestions.length) {
-            currentIndex++;
-            renderCurrentQuestion();
-            document.getElementById('confirmBtn').disabled = false;
-            document.getElementById('clueButton').disabled = false;
-            waitingFeedback = false;
-            updateQuizUI();
-        } else finishMission();
-    }
-
-    function finishMission() {
-        const totalPossible = currentQuestions.length * 20;
-        const percent = Math.round((score / totalPossible) * 100);
-        let perfil = percent>=90 ? "🏅 Mestre das Terras Raras" : (percent>=70 ? "🔬 Detetive dos Elementos" : (percent>=50 ? "🧪 Analista Químico" : "📘 Investigador Iniciante"));
-        alert(`🎉 Missão concluída!\nPontuação: ${score}/${totalPossible}\nAcertos: ${correctAnswersCount}/${currentQuestions.length}\nPistas: ${cluesUsedInMission}\nPerfil: ${perfil}\n\nVocê descobriu como elementos invisíveis sustentam tecnologias.`);
-        const playerName = prompt("Digite seu nome para o ranking:", "Detetive");
-        if (playerName && playerName.trim()) saveRanking(playerName.trim(), currentMissionId, score, percent);
-        showMissionSelection();
-        updateRankingDisplay();
-    }
-
-    function saveRanking(name, missionId, points, percent) {
-        let rankings = JSON.parse(localStorage.getItem('rareRanking')) || [];
-        rankings.push({ name, mission: missionsMeta[missionId]?.name || missionId, score: points, percent, date: new Date().toLocaleDateString() });
-        rankings.sort((a,b)=>b.score - a.score);
-        localStorage.setItem('rareRanking', JSON.stringify(rankings.slice(0,8)));
-    }
-
-    function updateRankingDisplay() {
-        const rankings = JSON.parse(localStorage.getItem('rareRanking')) || [];
-        const div = document.getElementById('rankingList');
-        if(!rankings.length) { div.innerHTML = "<p>Nenhum resultado ainda.</p>"; return; }
-        div.innerHTML = `<ul style="list-style:none;">${rankings.slice(0,5).map((r,i)=>`<li style="margin-bottom:8px;">${i+1}. ${r.name} - ${r.mission} - ${r.score} pts (${r.percent}%)</li>`).join('')}</ul>`;
-    }
-
-    function updateDetectiveStats() {
-        let discovered = new Set();
-        for(let i=0; i<=currentIndex && currentQuestions[i]; i++) if(currentQuestions[i]?.correct) discovered.add(currentQuestions[i].correct);
-        document.getElementById('discoveredElements').innerHTML = discovered.size ? Array.from(discovered).join(', ') : '—';
-        document.getElementById('scoreCount').innerText = correctAnswersCount;
-        document.getElementById('cluesUsedCount').innerText = cluesUsedInMission;
-        document.getElementById('totalPointsDisplay').innerText = score;
-    }
-
-    function showMissionSelection() {
-        hideElement(quizContainer);
-        showElement(heroDiv);
-        showElement(missionsDiv);
-        hideElement(detectivePanel);
-    }
-
-    const challenges = ["Investigue quais terras raras existem em um celular antigo.", "Explique por que carros elétricos dependem de terras raras.", "Defenda uma solução para reduzir impactos da mineração.", "Crie uma campanha de reciclagem de eletrônicos."];
-    document.getElementById('challengeBtn')?.addEventListener('click', () => document.getElementById('challengeOutput').innerHTML = `<strong>🎯 DESAFIO:</strong><br>${challenges[Math.floor(Math.random() * challenges.length)]}`);
-    document.getElementById('clearRankingBtn')?.addEventListener('click', () => { localStorage.removeItem('rareRanking'); updateRankingDisplay(); alert("Ranking limpo!"); });
-    document.getElementById('rulesBtn')?.addEventListener('click', () => alert("📖 REGRAS:\n- Cada missão tem 4 perguntas.\n- Pistas reduzem pontuação.\n- Ranking salvo localmente."));
-    document.getElementById('startInvestBtn')?.addEventListener('click', () => { hideElement(heroDiv); showElement(missionsDiv); showElement(detectivePanel); renderMissions(); updateRankingDisplay(); });
-
-    renderMissions();
-    updateRankingDisplay();
-    hideElement(missionsDiv);
-    hideElement(quizContainer);
-    hideElement(detectivePanel);
+// ========== EVENTOS ==========
+document.addEventListener('DOMContentLoaded', () => {
+  renderCards();
+  renderObjects();
+  renderCompareSelects();
+  
+  // Cards
+  document.getElementById('cards-container').addEventListener('click', e => {
+    const btn = e.target.closest('[data-id]');
+    if(btn) openModal(btn.dataset.id);
+  });
+  
+  // Modal fechar
+  document.getElementById('modalCloseBtn').addEventListener('click', closeModal);
+  document.getElementById('modal-overlay').addEventListener('click', e => {
+    if(e.target === document.getElementById('modal-overlay')) closeModal();
+  });
+  document.addEventListener('keydown', e => { if(e.key === 'Escape') closeModal(); });
+  
+  // Quiz
+  document.getElementById('btn-start-quiz').addEventListener('click', startQuiz);
+  document.getElementById('quiz-opts').addEventListener('click', e => {
+    const btn = e.target.closest('.quiz-option');
+    if(btn && !quizAnswered) answerQuiz(parseInt(btn.dataset.idx));
+  });
+  
+  // Objetos
+  document.getElementById('objects-container').addEventListener('click', e => {
+    const card = e.target.closest('.object-card');
+    if(card) showObjectDetail(parseInt(card.dataset.idx));
+  });
+  
+  // Comparação
+  document.getElementById('btn-compare').addEventListener('click', compareElements);
+  
+  // Desafio
+  document.getElementById('btn-challenge').addEventListener('click', generateChallenge);
+});
 </script>
 </body>
 </html>
